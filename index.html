@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="5 Signs He's Emotionally Unavailable Quiz by Softly Secure. Discover the 5 signs of emotional unavailability with this interactive 5-question quiz." />
+  <meta property="og:title" content="5 Signs He's Emotionally Unavailable" />
+  <meta property="og:description" content="Take this quick 5-question quiz to find out if the man you're seeing is emotionally unavailable." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>5 Signs He's Emotionally Unavailable — Softly Secure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #FFF8F0;
+      color: #4A4A4A;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+    .quiz-container {
+      max-width: 680px;
+      width: 92%;
+      margin: 0 auto;
+      padding: 40px 0 60px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(74,74,74,0.08);
+      padding: 36px 32px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+    .quiz-card.hidden {
+      display: none;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #F7D6E0;
+      border-radius: 3px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #C86B85;
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+    .step-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #C86B85;
+      margin-bottom: 14px;
+    }
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #4A4A4A;
+      line-height: 1.35;
+      margin-bottom: 28px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: 'Lato', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn-yes {
+      background: #C86B85;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(200,107,133,0.35);
+    }
+    .btn-yes:hover {
+      background: #b55a74;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(200,107,133,0.4);
+    }
+    .btn-no {
+      background: #F7D6E0;
+      color: #4A4A4A;
+    }
+    .btn-no:hover {
+      background: #eec5d2;
+      transform: translateY(-2px);
+    }
+    .btn-choice {
+      background: #C86B85;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(200,107,133,0.35);
+      min-width: 120px;
+    }
+    .btn-choice:hover {
+      background: #b55a74;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(200,107,133,0.4);
+    }
+    .btn-choice:disabled {
+      opacity: 0.55;
+      cursor: default;
+      transform: none;
+    }
+    .btn-next {
+      background: #C86B85;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(200,107,133,0.35);
+      margin-top: 18px;
+    }
+    .btn-next:hover {
+      background: #b55a74;
+      transform: translateY(-2px);
+    }
+    .sign-detected {
+      background: #F7D6E0;
+      border-left: 4px solid #C86B85;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 22px;
+      text-align: left;
+      animation: fadeSlideUp 0.5s ease;
+    }
+    .sign-detected h4 {
+      font-size: 17px;
+      color: #C86B85;
+      margin-bottom: 6px;
+    }
+    .sign-detected p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #4A4A4A;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .result-box {
+      background: #F7D6E0;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 22px 0;
+    }
+    .result-count {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #C86B85;
+    }
+    .result-label {
+      font-size: 18px;
+      font-weight: 600;
+      color: #4A4A4A;
+      margin-top: 6px;
+    }
+    .email-form {
+      margin-top: 22px;
+      text-align: left;
+    }
+    .email-form label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #4A4A4A;
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    .email-form input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: 'Lato', sans-serif;
+      border: 2px solid #F7D6E0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #4A4A4A;
+    }
+    .email-form input:focus {
+      border-color: #C86B85;
+    }
+    .cta-button {
+      display: inline-block;
+      background: #C86B85;
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-top: 24px;
+      box-shadow: 0 6px 20px rgba(200,107,133,0.4);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .cta-button:hover {
+      background: #b55a74;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(200,107,133,0.45);
+    }
+    .detail-result {
+      text-align: left;
+      margin-top: 18px;
+    }
+    .detail-result h3 {
+      font-size: 20px;
+      color: #C86B85;
+      margin-bottom: 10px;
+    }
+    .detail-result p, .detail-result li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #4A4A4A;
+    }
+    .detail-result ul {
+      margin: 10px 0 10px 22px;
+    }
+    .detail-result li {
+      margin-bottom: 6px;
+    }
+    .reassurance {
+      background: #ffffff;
+      border: 2px solid #F7D6E0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #4A4A4A;
+    }
+    .intro-icon {
+      font-size: 48px;
+      margin-bottom: 14px;
+    }
+    .intro-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4A4A4A;
+      margin-bottom: 24px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 13px;
+      color: #4A4A4A;
+      opacity: 0.7;
+    }
+    @media (max-width: 520px) {
+      .quiz-container {
+        padding: 24px 0 40px;
+        width: 94%;
+      }
+      .quiz-card {
+        padding: 26px 20px;
+        border-radius: 16px;
+      }
+      .quiz-question {
+        font-size: 21px;
+      }
+      .btn {
+        padding: 12px 28px;
+        font-size: 15px;
+      }
+      .result-count {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+
+    <!-- INTRO -->
+    <div id="step-intro" class="quiz-card">
+      <div class="intro-icon">💔</div>
+      <h1 style="font-size:32px; color:#C86B85; margin-bottom:10px;">5 Signs He's Emotionally Unavailable</h1>
+      <p class="intro-text">Take this quick 5-question quiz to find out if the man you're seeing is emotionally unavailable — and what it means for you.</p>
+      <button class="btn btn-yes" onclick="goToQuestion(0)">Start Quiz</button>
+    </div>
+
+    <!-- QUESTIONS (hidden initially) -->
+    <div id="step-question" class="quiz-card hidden">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+      <div class="step-label" id="questionLabel">Question 1 of 5</div>
+      <h2 class="quiz-question" id="questionText"></h2>
+      <div class="btn-group">
+        <button type="button" class="btn btn-choice" onclick="answer(true)">Yes</button>
+        <button type="button" class="btn btn-choice" onclick="answer(false)">No</button>
+      </div>
+      <div id="signExplanation" class="sign-detected hidden"></div>
+      <button type="button" id="nextBtn" class="btn btn-next hidden" onclick="nextQuestion()">Next →</button>
+    </div>
+
+    <!-- EMAIL CAPTURE -->
+    <div id="step-email" class="quiz-card hidden">
+      <div style="font-size:42px; margin-bottom:10px;">📬</div>
+      <h2 style="font-size:26px; color:#C86B85; margin-bottom:8px;">Almost there!</h2>
+      <p class="intro-text">Enter your name and email to get your full results and personalized guidance.</p>
+      <div class="email-form">
+        <label for="userName">First Name</label>
+        <input type="text" id="userName" placeholder="Your first name" />
+        <label for="userEmail">Email Address</label>
+        <input type="email" id="userEmail" placeholder="you@example.com" />
+      </div>
+      <button class="btn btn-yes" style="margin-top:22px;" onclick="submitEmail()">See My Results</button>
+      <p id="emailError" style="color:#C86B85; font-size:13px; margin-top:10px; display:none;">Please enter a valid name and email.</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="step-result" class="quiz-card hidden">
+      <div style="font-size:42px; margin-bottom:10px;">🌸</div>
+      <h2 style="font-size:26px; color:#C86B85; margin-bottom:6px;">Your Results</h2>
+      <div class="result-box">
+        <div class="result-label" id="resultLabel">Based on your answers</div>
+        <div class="result-count" id="resultCount">3 of the 5 signs apply</div>
+      </div>
+      <div class="detail-result" id="yesSignsList"></div>
+      <div class="detail-result" id="detailResult"></div>
+      <div class="reassurance" id="reassuranceBox"></div>
+      <div id="ratingBlock" style="margin-top:24px; padding-top:20px; border-top:1px solid #F7D6E0;">
+        <p style="font-family:'Playfair Display',serif; color:#C86B85; font-size:20px; margin-bottom:12px;">How helpful was this quiz?</p>
+        <div id="starRow" style="display:flex; justify-content:center; gap:8px;">
+          <span class="star" data-value="1" role="button" tabindex="0" aria-label="1 star">☆</span>
+          <span class="star" data-value="2" role="button" tabindex="0" aria-label="2 stars">☆</span>
+          <span class="star" data-value="3" role="button" tabindex="0" aria-label="3 stars">☆</span>
+          <span class="star" data-value="4" role="button" tabindex="0" aria-label="4 stars">☆</span>
+          <span class="star" data-value="5" role="button" tabindex="0" aria-label="5 stars">☆</span>
+        </div>
+        <input type="hidden" id="ratingValue" name="rating" value="" />
+      </div>
+      <div id="thankYouBlock" class="hidden" style="margin-top:24px; padding-top:20px; border-top:1px solid #F7D6E0;">
+        <p style="font-family:'Playfair Display',serif; color:#C86B85; font-size:22px;">Thank you for your feedback. 💕</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>© 2026 Softly Secure</footer>
+
+  <script>
+    const questions = [
+      {
+        text: "Does he avoid deep conversations about feelings, the future, or your relationship?",
+        explanation: "Emotionally unavailable men often dodge vulnerability. They keep things light, change the subject, or shut down when you try to connect on a deeper level. This isn't about being 'bad' — it's a defense mechanism. But it leaves you feeling unseen."
+      },
+      {
+        text: "Is he inconsistent — hot and cold, on and off?",
+        explanation: "One day he's all in. The next, he disappears. This push-pull pattern is classic emotional unavailability. It keeps you anxious, waiting, and constantly guessing where you stand. The inconsistency is the message."
+      },
+      {
+        text: "Does he keep things surface-level and avoid labels like 'girlfriend' or 'partner'?",
+        explanation: "If he won't define the relationship after a reasonable time, he's likely protecting his emotional exit. Labels require accountability and commitment — two things emotionally unavailable people find deeply uncomfortable."
+      },
+      {
+        text: "Does he pull away whenever you get too close or express needs?",
+        explanation: "The closer you get, the further he retreats. This is often rooted in fear of intimacy or engulfment. Your needs feel like pressure to him, and his withdrawal triggers your anxiety — creating a painful cycle."
+      },
+      {
+        text: "Do you feel anxious, confused, or on edge more than you feel calm?",
+        explanation: "Your nervous system is giving you data. If you're constantly overthinking, checking your phone, or feeling unsettled — that's not love, that's activation. A healthy connection should feel grounding, not destabilizing."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let yesCount = 0;
+    let answers = [];
+
+    function hideAll() {
+      document.getElementById('step-intro').classList.add('hidden');
+      document.getElementById('step-question').classList.add('hidden');
+      document.getElementById('step-email').classList.add('hidden');
+      document.getElementById('step-result').classList.add('hidden');
+    }
+
+    function goToQuestion(index) {
+      currentQuestion = index;
+      yesCount = 0;
+      answers = [];
+      hideAll();
+      document.getElementById('step-question').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('questionLabel').textContent = 'Question ' + (currentQuestion + 1) + ' of 5';
+      document.getElementById('questionText').textContent = q.text;
+      document.getElementById('progressFill').style.width = ((currentQuestion / 5) * 100) + '%';
+      document.getElementById('signExplanation').classList.add('hidden');
+      document.getElementById('nextBtn').classList.add('hidden');
+    }
+
+    function answer(isYes) {
+      answers.push(isYes);
+      if (isYes) yesCount++;
+
+      const explanationBox = document.getElementById('signExplanation');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (isYes) {
+        explanationBox.innerHTML = '<h4>Sign detected:</h4><p>' + questions[currentQuestion].explanation + '</p>';
+      } else {
+        explanationBox.innerHTML = '<h4>Noted:</h4><p>This sign doesn\'t apply to your situation. That\'s good information too.</p>';
+      }
+      explanationBox.classList.remove('hidden');
+
+      // Disable answer buttons
+      const buttons = document.querySelectorAll('.btn-group .btn');
+      buttons.forEach(b => b.disabled = true);
+
+      nextBtn.classList.remove('hidden');
+      nextBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function nextQuestion() {
+      // Re-enable buttons
+      const buttons = document.querySelectorAll('.btn-group .btn');
+      buttons.forEach(b => b.disabled = false);
+
+      currentQuestion++;
+      if (currentQuestion >= questions.length) {
+        hideAll();
+        document.getElementById('step-email').classList.remove('hidden');
+        document.getElementById('progressFill').style.width = '100%';
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function submitEmail() {
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const error = document.getElementById('emailError');
+
+      if (!name || !email || !email.includes('@')) {
+        error.style.display = 'block';
+        return;
+      }
+      error.style.display = 'none';
+
+      // Store locally (optional)
+      localStorage.setItem('softlySecure_quiz_name', name);
+      localStorage.setItem('softlySecure_quiz_email', email);
+
+      showResults(name);
+    }
+
+    function showResults(name) {
+      hideAll();
+      document.getElementById('step-result').classList.remove('hidden');
+      document.getElementById('resultCount').textContent = yesCount + ' of the 5 signs apply';
+
+      const yesListBox = document.getElementById('yesSignsList');
+      const detailBox = document.getElementById('detailResult');
+      const reassuranceBox = document.getElementById('reassuranceBox');
+
+      // Build per-sign explanations for every "Yes" answer
+      let yesHTML = '';
+      if (yesCount > 0) {
+        yesHTML = '<h3>The signs that apply to you:</h3>';
+        answers.forEach((ans, i) => {
+          if (ans) {
+            yesHTML += '<div class="sign-detected" style="margin-top:14px;">' +
+              '<h4>Sign ' + (i + 1) + ': ' + questions[i].text + '</h4>' +
+              '<p>' + questions[i].explanation + '</p>' +
+              '</div>';
+          }
+        });
+      }
+      yesListBox.innerHTML = yesHTML;
+
+      let detailHTML = '';
+      let reassurance = '';
+
+      if (yesCount === 0) {
+        detailHTML = '<h3>Good news, ' + name + '</h3><p>None of the 5 classic signs of emotional unavailability showed up in your answers. That doesn\'t mean everything is perfect — but it suggests the dynamic may be more about misalignment or communication gaps than deep unavailability.</p><ul><li>Trust your own observations over any quiz</li><li>If something still feels off, that feeling matters</li><li>Consider whether your needs are being met, even if he\'s not "unavailable"</li></ul>';
+        reassurance = '<strong>You deserve clarity and peace.</strong> This quiz is a starting point, not a diagnosis. Trust what you know about your own situation.';
+      } else if (yesCount === 1) {
+        detailHTML = '<h3>One sign detected, ' + name + '</h3><p>Only one sign showed up. That could mean he\'s got some walls up — or it could be situational stress, inexperience, or a mismatch in emotional styles. One sign alone isn\'t a verdict.</p><ul><li>Notice if the sign is a pattern or a phase</li><li>Have an honest conversation before making decisions</li><li>Your needs are valid even if he\'s not "toxic"</li></ul>';
+        reassurance = '<strong>One sign is information, not a sentence.</strong> Pay attention, but don\'t panic. You have everything you need to figure out your next step.';
+      } else if (yesCount === 2) {
+        detailHTML = '<h3>Two signs apply, ' + name + '</h3><p>Two signs suggest there\'s a real pattern here. He may not be fully available for the kind of connection you want — and that\'s important data. It doesn\'t mean he\'s a bad person. It means the fit might not be right for you.</p><ul><li>Two signs = worth taking seriously</li><li>You can\'t love someone into being ready</li><li>Your time and energy are precious</li></ul>';
+        reassurance = '<strong>This is clarity, not a crisis.</strong> Seeing the pattern is the first step toward choosing yourself. You deserve relationships that feel safe and reciprocal.';
+      } else if (yesCount === 3) {
+        detailHTML = '<h3>Three signs apply, ' + name + '</h3><p>Three out of five signs is a strong signal. This relationship is likely costing you more than it\'s giving you. The inconsistency, the avoidance, the anxiety — they\'re not coincidences. They\'re a pattern.</p><ul><li>Three signs = the pattern is real</li><li>You deserve consistency, clarity, and safety</li><li>Walking away is not failure — it\'s self-respect</li></ul>';
+        reassurance = '<strong>You are not too much. You were never too much.</strong> You want the kind of love that meets you where you are. You\'ve taken the first step. More help is on the way.';
+      } else if (yesCount === 4) {
+        detailHTML = '<h3>Four signs apply, ' + name + '</h3><p>Four signs is a clear picture. This man is not in a position to give you the emotional partnership you deserve. It\'s not about waiting longer or trying harder. It\'s about accepting what\'s in front of you.</p><ul><li>Four signs = emotional unavailability is likely</li><li>Your anxiety is a signal, not a flaw</li><li>The right person will not require this much convincing</li></ul>';
+        reassurance = '<strong>You don\'t have to do this alone.</strong> You see the pattern, you feel the pain, and you\'re ready to choose yourself. That courage matters.';
+      } else {
+        detailHTML = '<h3>All five signs apply, ' + name + '</h3><p>Every single sign is present. This is not a rough patch or a communication issue. This is a fundamentally unavailable connection — and it is not your job to fix it. You cannot heal someone who is not healing themselves.</p><ul><li>Five signs = this is not a healthy dynamic for you</li><li>You are not responsible for his emotional growth</li><li>Your peace is more important than his potential</li></ul>';
+        reassurance = '<strong>This is your permission slip.</strong> To walk away. To choose calm over chaos. To stop proving your worth to someone who can\'t see it. You\'ve taken the first step. More help is on the way.';
+      }
+
+      detailBox.innerHTML = detailHTML;
+      reassuranceBox.innerHTML = reassurance;
+    }
+
+    // Star rating — does NOT restart the quiz
+    (function setupRating() {
+      const stars = document.querySelectorAll('#starRow .star');
+      let selectedRating = 0;
+      let submitted = false;
+      function paint(upTo) {
+        stars.forEach(s => {
+          s.textContent = (parseInt(s.dataset.value) <= upTo) ? '★' : '☆';
+          s.style.color = '#C86B85';
+        });
+      }
+      stars.forEach(star => {
+        star.style.cursor = 'pointer';
+        star.style.fontSize = '34px';
+        star.style.color = '#C86B85';
+        star.style.userSelect = 'none';
+        star.addEventListener('mouseenter', () => { if (!submitted) paint(parseInt(star.dataset.value)); });
+        star.addEventListener('mouseleave', () => { if (!submitted) paint(selectedRating); });
+        star.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (submitted) return;
+          submitted = true;
+          selectedRating = parseInt(star.dataset.value);
+          document.getElementById('ratingValue').value = selectedRating;
+          paint(selectedRating);
+
+          const email = localStorage.getItem('softlySecure_quiz_email') || '';
+          const payload = { email: email, rating: selectedRating };
+
+          try {
+            await fetch('https://webhook.site/ab38cfc8-3c2d-49ab-b43d-874a8f1df316', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {
+            console.error('Rating webhook failed:', err);
+          }
+
+          document.getElementById('ratingBlock').classList.add('hidden');
+          document.getElementById('thankYouBlock').classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
